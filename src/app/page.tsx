@@ -22,8 +22,8 @@ export default async function Home() {
       <div>
         {!idToken ? (
           <div>
-            <p>Please log in!</p>
-            <p><Link href="/auth/login">Log in</Link></p>
+            <p>You're not logged in</p>
+            <p><Link href="/auth/login">Log in</Link> or <Link href="/auth/register">Register</Link></p>
           </div>
         ) : (
           <div>

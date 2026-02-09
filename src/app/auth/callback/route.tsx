@@ -32,6 +32,6 @@ export async function GET(request: NextRequest) {
   
 
   let response = NextResponse.redirect(new URL('/', request.nextUrl))
-  response.cookies.set('id_token',idToken)
+  response.cookies.set('id_token',idToken,{secure: true,httpOnly: true})
   return response
 }
