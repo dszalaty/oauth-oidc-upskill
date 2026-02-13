@@ -1,46 +1,44 @@
-// 'use client'
-
-// import { routerServerGlobal } from "next/dist/server/lib/router-utils/router-server-context"
-import { cookies } from "next/headers"
-import Link from "next/link"
-import Image from 'next/image'
-import { jwtDecode } from "jwt-decode";
+import { auth } from "@/lib/auth";
+import LoginButton from "@/components/LoginButton";
+import LogoutButton from "@/components/LogoutButton";
+import Profile from "@/components/Profile";
 
 export default async function Home() {
-  const cookieStore = await cookies()
-  const idToken = cookieStore.get('id_token')
-  let idTokenPayload
+  const session = await auth.getSession();
+  const user = session?.user;
 
+  // const accessToken = auth?.getAccessToken();
 
-  if(idToken !== undefined) {
-    idTokenPayload = jwtDecode(idToken.value)
-  }
+  // console.log(accessToken);
 
   return (
-    <div>
-      <h1>Welcome!</h1>
-      <div>
-        {!idToken ? (
-          <div>
-            <p>You're not logged in</p>
-            <p><Link href="/auth/login">Log in</Link> or <Link href="/auth/register">Register</Link></p>
-          </div>
-        ) : (
-          <div>
-            <p>You're logged in as {idTokenPayload.nickname}</p>
-            <div>
-              <Image
-                src={idTokenPayload.picture}
-                width={100}
-                height={120}
-                alt="Avatar"
-              />
+    <div className="app-container">
+      <div className="main-card-wrapper">
+        {/* <img
+          src="https://cdn.auth0.com/quantum-assets/dist/latest/logos/auth0/auth0-lockup-en-ondark.png"
+          alt="Auth0 Logo"
+          className="auth0-logo"
+        /> */}
+        <h1 className="main-title">OAuth 2.0 and OIDC Upskill</h1>
+        
+        <div className="action-card">
+          {user ? (
+            <div className="logged-in-section">
+              <p className="logged-in-message">✅ Successfully logged in!</p>
+              <Profile />
+              <a href='/tasks'>TO-DO List</a>
+              <LogoutButton />
             </div>
-            <p><a href="/auth/logout">Log out</a></p>
-          </div>  
-        )}
+          ) : (
+            <>
+              <p className="action-text">
+                Welcome! Please log in to access your protected content.
+              </p>
+              <LoginButton />
+            </>
+          )}
+        </div>
       </div>
     </div>
-  )
+  );
 }
-

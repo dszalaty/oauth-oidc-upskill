@@ -5,6 +5,7 @@ import { cookies } from "next/headers"
 
 export async function GET(request: NextRequest) {
   const cookieStore = await cookies()
+  
 
   // let idToken
   // if(cookieStore.has('id_token')) {
@@ -12,15 +13,15 @@ export async function GET(request: NextRequest) {
   // } else {
   //   idToken = "taz"
   // }
-  const idToken = cookieStore.get('id_token')
+  const idToken = (await cookies()).get("id_token")?.value ?? null;
   // const idTokenValue = idToken ? idToken.value : "bar"
 
-  console.log(idToken ? idToken.value : "")
+  console.log(idToken ? idToken : "")
 
   const logoutUrl = new URL('https://dsxebia.uk.auth0.com/oidc/logout')
   const logoutParams = new URLSearchParams({
     post_logout_redirect_uri: 'http://localhost:3000',
-    id_token_hint: idToken.value
+    id_token_hint: idToken? null
   })
   logoutUrl.search = logoutParams.toString()
 
